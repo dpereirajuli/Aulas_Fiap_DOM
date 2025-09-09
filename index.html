@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Farol com JavaScript</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .farol {
+      width: 100px;
+      background: #333;
+      padding: 20px;
+      border-radius: 20px;
+      margin: 20px auto;
+    }
+
+    .luz {
+      width: 60px;
+      height: 60px;
+      margin: 15px auto;
+      border-radius: 50%;
+      background: #111; /* cor apagada */
+      opacity: 0.3;
+    }
+
+    .acesa {
+      opacity: 1;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #444;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #666;
+    }
+  </style>
+</head>
+<body>
+  <h1>🚦 Farol com JavaScript</h1>
+
+  <div class="farol">
+    <div id="vermelho" class="luz" style="background: red;"></div>
+    <div id="amarelo" class="luz" style="background: yellow;"></div>
+    <div id="verde" class="luz" style="background: green;"></div>
+  </div>
+
+  <button onclick="mudarFarol()">Trocar Cor</button>
+
+  <script>
+    let estado = 0; // 0 = vermelho, 1 = amarelo, 2 = verde
+
+    function mudarFarol() {
+      // pega as luzes
+      let vermelho = document.getElementById("vermelho");
+      let amarelo = document.getElementById("amarelo");
+      let verde = document.getElementById("verde");
+
+      // apaga todas
+      vermelho.classList.remove("acesa");
+      amarelo.classList.remove("acesa");
+      verde.classList.remove("acesa");
+
+      // acende conforme estado
+      if (estado === 0) {
+        vermelho.classList.add("acesa");
+        estado = 1;
+      } else if (estado === 1) {
+        amarelo.classList.add("acesa");
+        estado = 2;
+      } else {
+        verde.classList.add("acesa");
+        estado = 0;
+      }
+    }
+  </script>
+</body>
+</html>
